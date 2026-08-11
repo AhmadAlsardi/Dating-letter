@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dating Letter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Quicksand:wght@700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e3bdc7",
+                        "surface-container": "#eeeeee",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#fcb3be",
+                        "tertiary-container": "#85706d",
+                        "on-tertiary-fixed-variant": "#544341",
+                        "surface-tint": "#b90068",
+                        "on-primary-fixed-variant": "#8d004e",
+                        "surface-container-low": "#f3f3f4",
+                        "tertiary": "#6b5755",
+                        "outline": "#8f6e78",
+                        "on-secondary-container": "#7b444e",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#f7ddda",
+                        "on-secondary-fixed-variant": "#6b3741",
+                        "primary-container": "#e10080",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary": "#b40065",
+                        "secondary-container": "#ffb6c1",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#5b3f48",
+                        "inverse-primary": "#ffb0ca",
+                        "on-tertiary-fixed": "#261817",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed-dim": "#dac1be",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-fixed": "#360c17",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-fixed": "#3e001f",
+                        "on-primary-container": "#fffbff",
+                        "primary-fixed-dim": "#ffb0ca",
+                        "secondary-fixed": "#ffd9de",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-dim": "#dadada",
+                        "inverse-surface": "#2f3131",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#ffd9e3",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "secondary": "#874e58",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "container-padding": "24px",
+                        "stack-lg": "32px",
+                        "unit": "8px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Montserrat"],
+                        "body-sm": ["Montserrat"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "button-text": ["Quicksand"],
+                        "body-md": ["Montserrat"],
+                        "headline-xl": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html, body { min-height: 100%;
+        /* Hide scrollbar everywhere while keeping scroll working */
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+         }
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #ffebf0 50%, #fce4ec 100%);
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100dvh;
+            position: relative;
+            padding: clamp(12px, 2vw, 24px);
+        }
+
+        main {
+            min-height: 100dvh;
+            padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+        }
+
+        @media (min-width: 768px) {
+            main { max-width: 520px !important; }
+        }
+
+        @media (max-height: 760px) {
+            main { align-items: flex-start !important; overflow-y: auto; }
+            .glass-card, #s2-card { margin-top: 10px; }
+        }
+
+        @media (max-width: 380px) {
+            .glass-card, #s2-card { padding: 20px !important; }
+            .font-headline-lg-mobile, .text-headline-lg-mobile { font-size: 24px !important; line-height: 30px !important; }
+            .time-chip { padding: 7px 12px; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.15);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-btn-glow {
+            box-shadow: 0 4px 15px rgba(225, 0, 128, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-btn-glow:hover, .primary-btn-glow:focus {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(225, 0, 128, 0.6), inset 0 2px 4px rgba(255,255,255,0.4);
+        }
+        
+        .primary-btn-glow:active {
+            transform: scale(0.95);
+        }
+
+        .heart-float {
+            animation: floatHeart 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        
+        .heartbeat-pulse {
+            animation: heartbeat 2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.05); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.05); }
+            70% { transform: scale(1); }
+        }
+
+        /* Particle System CSS */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffb6c1"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: driftUp 6s linear infinite;
+        }
+
+        @keyframes driftUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #no-btn {
+            transition: all 0.2s ease-out;
+            position: relative;
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #e10080;
+            opacity: 0;
+            border-radius: 50%;
+            z-index: 50;
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(0) translate(0,0); opacity: 1; }
+            100% { transform: scale(1) translate(var(--tx), var(--ty)); opacity: 0; }
+        }
+
+        /* Screen 1 to Envelope Transition */
+        .blur-bg {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.4);
+            transition: all 0.8s ease;
+        }
+        
+        .envelope-closing {
+            transform: scale(0.6) translateY(20%);
+            border-radius: 0;
+            background: #fff0f5;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            color: transparent;
+        }
+        
+        .envelope-closing * {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe4e1;
+            transform-origin: top;
+            transform: rotateX(180deg);
+            z-index: 20;
+            clip-path: polygon(0 0, 50% 50%, 100% 0);
+            transition: transform 0.6s 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+        
+        .envelope-closing .envelope-flap {
+            opacity: 1;
+            transform: rotateX(0deg);
+        }
+        
+        .envelope-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 30;
+            font-size: 40px;
+            opacity: 0;
+            transition: all 0.4s 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .envelope-closing .envelope-seal {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Screen Transitions */
+        main {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        main.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            z-index: 20;
+        }
+
+        main.slide-up-out {
+            transform: translateY(-100vh) scale(0.95) !important;
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+        
+        /* Screen 1 specific - initial state */
+        #screen-1 {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+        
+        .pulse-heart {
+            animation: pulse 1s infinite alternate;
+        }
+        .pulse-heart:nth-child(2) { animation-delay: 0.2s; }
+        .pulse-heart:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .stamp {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: scale(3) rotate(-20deg);
+            opacity: 0;
+            color: #b40065;
+            border: 4px solid #b40065;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 24px;
+            text-align: center;
+            pointer-events: none;
+            z-index: 40;
+            text-shadow: 0 0 10px rgba(180, 0, 101, 0.3);
+            box-shadow: inset 0 0 10px rgba(180, 0, 101, 0.1), 0 0 15px rgba(180, 0, 101, 0.2);
+        }
+
+        .stamp-animate {
+            animation: stampDrop 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes stampDrop {
+            0% { transform: scale(3) rotate(-20deg); opacity: 0; }
+            70% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+        }
+        
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Date Type Cards */
+        .date-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .date-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #ffd9e3;
+        }
+        
+        .date-card.selected {
+            border-color: #e10080;
+            background: #fff0f5;
+            box-shadow: 0 0 15px rgba(225, 0, 128, 0.2);
+        }
+
+        /* Calendar */
+        .calendar-day {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .calendar-day:hover:not(.disabled) {
+            background: #ffdad6;
+            color: #93000a;
+        }
+        
+        .calendar-day.selected {
+            background: #b40065;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(180, 0, 101, 0.4);
+        }
+        
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Time Chips */
+        .time-chip {
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1px solid #e3bdc7;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .time-chip:hover {
+            background: #ffdad6;
+        }
+        
+        .time-chip.selected {
+            background: #b40065;
+            color: white;
+            border-color: #b40065;
+        }
+
+        /* Modal */
+        #cancel-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        #cancel-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            transform: translate(-50%, 20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s ease;
+            z-index: 100;
+            max-width: calc(100vw - 32px);
+        }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    </style>
+</head>
+<body class="h-full flex items-center justify-center p-4 text-on-surface" id="main-body">
+<!-- Particle Container -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0" id="particles"></div>
+<!-- Screen 1: The Question -->
+<main class="w-full max-w-sm relative z-10 transition-all duration-800" id="screen-1">
+<div class="glass-card rounded-xl p-8 flex flex-col items-center text-center relative" id="main-card">
+<div class="envelope-flap"></div>
+<div class="envelope-seal">💗</div>
+<!-- Animated Heart Icon -->
+<div class="mb-6 text-primary heart-float inner-content">
+<span class="material-symbols-outlined" style="font-size: 64px; font-variation-settings: 'FILL' 1;">
+                    favorite
+                </span>
+</div>
+<!-- Typography Anchor -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2 inner-content">
+                Will you go on a date with me? 💗
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 inner-content">
+                I promise it’ll be worth saying yes ✨
+            </p>
+<!-- Actions -->
+<div class="w-full flex flex-col gap-4 relative min-h-[120px] inner-content" id="button-container">
+<button class="w-full bg-primary-container text-on-primary-container font-button-text text-button-text py-4 px-6 rounded-full primary-btn-glow relative overflow-hidden" id="yes-btn">
+                    YES 💕
+                </button>
+<button class="w-full bg-surface-variant text-on-surface-variant font-button-text text-button-text py-4 px-6 rounded-full hover:bg-surface-dim transition-colors" id="no-btn">
+                    NO 🙈
+                </button>
+</div>
+</div>
+</main>
+<!-- Screen 2: Accepted -->
+<main class="w-full max-w-sm flex items-center justify-center p-4" id="screen-2">
+<div class="bg-white/90 backdrop-blur-md rounded-xl p-8 w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden border border-primary/20" id="s2-card">
+<div class="text-[10px] font-label-caps text-on-surface-variant tracking-widest mb-6 uppercase flex items-center gap-2">
+<span>💌</span> OFFICIAL DATE DEPARTMENT
+            </div>
+<h2 class="font-headline-lg-mobile text-primary mb-4">
+                Your YES has been officially received.
+            </h2>
+<div class="w-full flex flex-col items-center">
+<div class="min-h-[86px] flex flex-col items-center justify-center w-full" id="stamp-zone">
+<div class="flex flex-col items-center transition-opacity duration-300" id="processing-state">
+<p class="font-body-sm text-on-surface-variant mb-3 italic">Processing your answer...</p>
+<div class="flex gap-2">
+<span class="pulse-heart text-xl">💗</span>
+<span class="pulse-heart text-xl">💗</span>
+<span class="pulse-heart text-xl">💗</span>
+</div>
+</div>
+<div class="stamp font-headline-lg-mobile uppercase tracking-tighter leading-none hidden" id="accepted-stamp">
+                    DATE REQUEST<br/>ACCEPTED ✓
+                </div>
+</div>
+<div class="w-full fade-up flex flex-col items-center opacity-0 mt-6" id="post-stamp-copy">
+<p class="font-body-md text-on-surface mb-2 font-medium" id="well-text">Well...</p>
+<p class="font-body-md text-primary font-bold fade-up delay-300 text-center" id="no-going-back">There’s no going back now 😌💕</p>
+</div>
+</div>
+<div class="mt-8 w-full fade-up delay-700 opacity-0 transition-opacity" id="s2-action">
+<button class="w-full bg-primary text-white font-button-text text-button-text py-4 px-6 rounded-full primary-btn-glow heartbeat-pulse flex items-center justify-center gap-2" id="next-to-s3-btn">
+                    What did I sign up for? 👀 →
+                </button>
+</div>
+<div class="mt-8 pt-4 border-t border-surface-variant w-full flex flex-col items-center gap-1 text-[10px] font-label-caps text-on-surface-variant/60">
+<p>No refunds. No cancellations. 💗</p>
+<p>DATE REQUEST #001 • sealed with 💗</p>
+</div>
+</div>
+</main>
+<!-- Screen 3: Date Type -->
+
+<main class="w-full max-w-sm flex items-center justify-center p-4" id="screen-3">
+<div class="glass-card rounded-xl p-6 w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+
+<h2 class="font-headline-lg-mobile text-primary mb-2">Pick the vibe</h2>
+<p class="font-body-sm text-on-surface-variant mb-6">Choose your ideal date 💗</p>
+
+<div class="w-full flex flex-col gap-3 mb-6" id="date-types-container">
+
+<div class="date-card bg-white/60 p-4 rounded-xl flex items-center gap-4" data-type="Dinner">
+<div class="text-3xl">🍽️</div>
+<div class="text-left">
+<h3 class="font-button-text text-on-surface">Dinner Date</h3>
+<p class="text-xs text-on-surface-variant">
+A restaurant of your choice, good food, lots of laughs, and even more talking.
+</p>
+</div>
+</div>
+
+<div class="date-card bg-white/60 p-4 rounded-xl flex items-center gap-4" data-type="Coffee">
+<div class="text-3xl">☕</div>
+<div class="text-left">
+<h3 class="font-button-text text-on-surface">Coffee House</h3>
+<p class="text-xs text-on-surface-variant">
+Grab something to drink, talk for hours, and casually judge everyone around us 😂
+</p>
+</div>
+</div>
+
+<div class="date-card bg-white/60 p-4 rounded-xl flex items-center gap-4" data-type="View">
+<div class="text-3xl">🌌</div>
+<div class="text-left">
+<h3 class="font-button-text text-on-surface">A Night With a View</h3>
+<p class="text-xs text-on-surface-variant">
+Sit somewhere with a beautiful view, watch the stars, talk, relax, and change the mood.
+</p>
+</div>
+</div>
+
+<div class="date-card bg-white/60 p-4 rounded-xl flex items-center gap-4" data-type="Walk">
+<div class="text-3xl">🚶‍♀️</div>
+<div class="text-left">
+<h3 class="font-button-text text-on-surface">Let’s Go for a Walk</h3>
+<p class="text-xs text-on-surface-variant">
+Walk somewhere nice, talk, joke around, explore places, and just enjoy the moment.
+</p>
+</div>
+</div>
+
+<div class="date-card bg-white/60 p-4 rounded-xl flex items-center gap-4" data-type="Cinema">
+<div class="text-3xl">🎬</div>
+<div class="text-left">
+<h3 class="font-button-text text-on-surface">Cinema Date</h3>
+<p class="text-xs text-on-surface-variant">
+Pick any movie you want, grab some popcorn, and enjoy a cozy movie night together.
+</p>
+</div>
+</div>
+
+</div>
+
+<button class="w-full bg-primary-container text-on-primary-container font-button-text py-3 px-6 rounded-full opacity-50 pointer-events-none transition-all" id="next-to-s4-btn">
+Next →
+</button>
+
+</div>
+</main>
+<!-- Screen 4: Date & Time -->
+<main class="w-full max-w-sm flex items-center justify-center p-4" id="screen-4">
+<div class="glass-card rounded-xl p-6 w-full shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
+<h2 class="font-headline-lg-mobile text-primary mb-2">When are we going?</h2>
+<div class="w-full bg-white/60 rounded-xl p-4 mb-4 mt-2">
+<div class="flex justify-between items-center mb-4">
+<button type="button" id="prev-month" class="material-symbols-outlined cursor-pointer text-on-surface-variant p-2" aria-label="Previous month">chevron_left</button>
+<span class="font-button-text" id="calendar-title">Month Year</span>
+<button type="button" id="next-month" class="material-symbols-outlined cursor-pointer text-on-surface-variant p-2" aria-label="Next month">chevron_right</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-xs text-on-surface-variant mb-2 font-label-caps">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-sm font-body-sm" id="calendar-grid">
+<!-- Populated by JS -->
+</div>
+</div>
+<div class="w-full text-left mb-6">
+<p class="font-label-caps text-on-surface-variant mb-2">TIME</p>
+<div class="flex flex-wrap gap-2" id="time-chips-container">
+<div class="time-chip text-sm font-body-sm" data-time="5:00 PM">5:00 PM</div>
+<div class="time-chip text-sm font-body-sm" data-time="6:00 PM">6:00 PM</div>
+<div class="time-chip text-sm font-body-sm" data-time="7:00 PM">7:00 PM</div>
+<div class="time-chip text-sm font-body-sm" data-time="8:00 PM">8:00 PM</div>
+<div class="time-chip text-sm font-body-sm" data-time="9:00 PM">9:00 PM</div>
+</div>
+<input id="custom-time" type="time" class="mt-3 w-full rounded-xl border-outline-variant bg-white/70 focus:border-primary focus:ring-primary" aria-label="Choose a custom time"/>
+</div>
+<div class="bg-primary-fixed w-full p-3 rounded-lg mb-4 text-sm font-body-sm text-on-primary-fixed hidden" id="mini-summary">
+                So we're thinking... <strong id="summary-text"></strong>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-button-text py-3 px-6 rounded-full opacity-50 pointer-events-none transition-all" id="next-to-s5-btn">
+                Finalize Details ✨
+            </button>
+</div>
+</main>
+<!-- Screen 5: Final Confirmation -->
+<main class="w-full max-w-sm flex items-center justify-center p-4" id="screen-5">
+<div class="bg-white rounded-2xl w-full shadow-2xl relative overflow-hidden flex flex-col">
+<!-- Ticket Header -->
+<div class="bg-primary p-6 text-white text-center relative border-b-2 border-dashed border-white/50">
+<div class="absolute -bottom-3 -left-3 w-6 h-6 bg-[#f9f9f9] rounded-full"></div>
+<div class="absolute -bottom-3 -right-3 w-6 h-6 bg-[#f9f9f9] rounded-full"></div>
+<div class="text-[10px] font-label-caps tracking-widest mb-1 uppercase opacity-80">
+                    ADMIT TWO • VIP ACCESS
+                </div>
+<h2 class="font-headline-lg-mobile mb-1">Date Ticket</h2>
+<div class="text-sm font-body-sm opacity-90" id="final-status">PENDING CONFIRMATION</div>
+</div>
+<!-- Ticket Body -->
+<div class="p-6 bg-white flex flex-col gap-4 relative">
+<!-- Barcode decorative -->
+<div class="w-full h-8 flex justify-between items-end opacity-20 mb-2">
+<div class="w-1 h-full bg-black"></div><div class="w-2 h-full bg-black"></div><div class="w-1 h-4 bg-black"></div><div class="w-3 h-full bg-black"></div><div class="w-1 h-6 bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-2 h-4 bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-3 h-full bg-black"></div><div class="w-1 h-5 bg-black"></div><div class="w-2 h-full bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-2 h-4 bg-black"></div><div class="w-1 h-full bg-black"></div>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-3">
+<span class="text-xs text-on-surface-variant font-label-caps">EVENT</span>
+<span class="font-body-sm font-semibold" id="ticket-type">Dinner Date</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-3">
+<span class="text-xs text-on-surface-variant font-label-caps">DATE</span>
+<span class="font-body-sm font-semibold" id="ticket-date">Oct 15, 2023</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-3">
+<span class="text-xs text-on-surface-variant font-label-caps">TIME</span>
+<span class="font-body-sm font-semibold" id="ticket-time">7:00 PM</span>
+</div>
+<div class="mt-6 flex flex-col gap-3">
+<button class="w-full bg-primary text-white font-button-text py-4 px-6 rounded-full primary-btn-glow heartbeat-pulse flex items-center justify-center gap-2" id="confirm-final-btn">
+                        CONFIRM OUR DATE 💗
+                    </button>
+<a class="text-center text-xs text-on-surface-variant underline opacity-70 hover:opacity-100 transition-opacity" href="#" id="cancel-link">Cancel date</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Cancel Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" id="cancel-modal">
+<div class="bg-white rounded-xl p-6 max-w-xs w-full text-center shadow-2xl transform scale-95 transition-transform" id="cancel-modal-content">
+<div class="text-4xl mb-2">🤨</div>
+<h3 class="font-headline-lg-mobile text-primary mb-2">Nice try</h3>
+<p class="font-body-sm text-on-surface-variant mb-6">Did you really think that button worked? There's no escaping this date.</p>
+<button class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full font-button-text text-sm w-full hover:bg-surface-dim" id="close-modal-btn">Fine 🙄</button>
+</div>
+</div>
+<div id="toast" class="bg-white/95 backdrop-blur-md border border-primary/20 shadow-2xl rounded-full px-5 py-3 text-sm font-body-sm text-on-surface">Date copied 💗</div>
+<script>
+        // Data Store
+        const dateData = {
+            type: null,
+            date: null,
+            time: null
+        };
+
+        const WHATSAPP_NUMBER = '962790012104';
+
+        function buildWhatsAppUrl(dateType, date, time) {
+            const message = `💗 OUR DATE IS CONFIRMED 💗
+
+Date Type: ${dateType}
+Date: ${date}
+Time: ${time}
+
+See you there 😌💕`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Background Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 15;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = Math.random() * 4 + 4;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Screen Navigation Logic
+        function transitionToScreen(fromId, toId) {
+            const from = document.getElementById(fromId);
+            const to = document.getElementById(toId);
+            
+            from.classList.add('slide-up-out');
+            setTimeout(() => {
+                from.classList.remove('active');
+                to.classList.add('active');
+            }, 400); // Wait half transition
+        }
+
+        // --- Screen 1 Logic ---
+        const noBtn = document.getElementById('no-btn');
+        const container = document.getElementById('button-container');
+        const noTexts = ["NO 🙈", "Are you sure? 🥺", "Try again 😌", "Not happening 😂", "Just press YES 💗"];
+        let textIndex = 0;
+
+        function moveButton() {
+            const rangeX = Math.min(130, Math.max(50, window.innerWidth * 0.28));
+            const rangeY = Math.min(160, Math.max(70, window.innerHeight * 0.16));
+            const randomX = (Math.random() * 2 - 1) * rangeX;
+            const randomY = (Math.random() * 2 - 1) * rangeY;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${(Math.random()*10-5).toFixed(1)}deg)`;
+            textIndex = (textIndex + 1) % noTexts.length;
+            noBtn.textContent = noTexts[textIndex];
+        }
+
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        const yesBtn = document.getElementById('yes-btn');
+        const screen1 = document.getElementById('screen-1');
+        const screen2 = document.getElementById('screen-2');
+        const mainCard = document.getElementById('main-card');
+        const mainBody = document.getElementById('main-body');
+        
+        yesBtn.addEventListener('click', () => {
+            fireConfetti(yesBtn);
+            setTimeout(() => {
+                mainBody.classList.add('blur-bg');
+                mainCard.classList.add('envelope-closing');
+                document.querySelectorAll('.inner-content').forEach(el => el.style.opacity = '0');
+                
+                setTimeout(() => {
+                    screen1.style.opacity = '0';
+                    screen1.classList.remove('active');
+                    screen2.classList.add('active');
+                    setTimeout(triggerScreen2Animations, 1000);
+                }, 1500);
+            }, 300);
+        });
+        
+        // --- Screen 2 Logic ---
+        function triggerScreen2Animations() {
+            const processing = document.getElementById('processing-state');
+            const stamp = document.getElementById('accepted-stamp');
+            const postCopy = document.getElementById('post-stamp-copy');
+            const s2Card = document.getElementById('s2-card');
+            const actionBtn = document.getElementById('s2-action');
+            const noGoingBack = document.getElementById('no-going-back');
+            
+            setTimeout(() => {
+                processing.style.opacity = '0';
+                setTimeout(() => {
+                    processing.style.display = 'none';
+                    stamp.classList.remove('hidden');
+                    stamp.classList.add('stamp-animate');
+                    s2Card.classList.add('shake');
+                    createStampParticles(s2Card);
+                    
+                    setTimeout(() => {
+                        postCopy.classList.add('visible');
+                        setTimeout(() => {
+                            noGoingBack.classList.add('visible');
+                            actionBtn.classList.add('visible');
+                            actionBtn.style.opacity = '1';
+                        }, 1000);
+                    }, 800);
+                }, 300);
+            }, 1500);
+        }
+        
+        function createStampParticles(container) {
+             const rect = container.getBoundingClientRect();
+             const cx = rect.width/2;
+             const cy = rect.height/2;
+             for(let i=0; i<15; i++) {
+                const p = document.createElement('div');
+                p.textContent = '💗';
+                p.style.position = 'absolute';
+                p.style.left = `${cx}px`;
+                p.style.top = `${cy}px`;
+                p.style.fontSize = '12px';
+                p.style.zIndex = '50';
+                const angle = Math.random() * Math.PI * 2;
+                const v = 30 + Math.random() * 60;
+                p.style.setProperty('--tx', `${Math.cos(angle) * v}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * v}px`);
+                p.style.animation = `pop 0.6s ease-out forwards`;
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 600);
+             }
+        }
+        
+        document.getElementById('next-to-s3-btn').addEventListener('click', () => {
+            mainBody.classList.remove('blur-bg');
+            transitionToScreen('screen-2', 'screen-3');
+        });
+
+        // --- Screen 3 Logic ---
+        const dateCards = document.querySelectorAll('.date-card');
+        const s4Btn = document.getElementById('next-to-s4-btn');
+        
+        dateCards.forEach(card => {
+            card.addEventListener('click', () => {
+                dateCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                dateData.type = card.dataset.type;
+                s4Btn.classList.remove('opacity-50', 'pointer-events-none');
+                s4Btn.classList.add('primary-btn-glow');
+            });
+        });
+
+        s4Btn.addEventListener('click', () => {
+            transitionToScreen('screen-3', 'screen-4');
+        });
+
+        // --- Screen 4 Logic ---
+        const calGrid = document.getElementById('calendar-grid');
+        const s5Btn = document.getElementById('next-to-s5-btn');
+        const miniSummary = document.getElementById('mini-summary');
+        const summaryText = document.getElementById('summary-text');
+        
+        const calendarTitle = document.getElementById('calendar-title');
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+        let viewingDate = new Date();
+        viewingDate = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), 1);
+
+        function renderCalendar() {
+            calGrid.innerHTML = '';
+            const year = viewingDate.getFullYear();
+            const month = viewingDate.getMonth();
+            calendarTitle.textContent = viewingDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            for (let i = 0; i < firstDay; i++) {
+                const blank = document.createElement('div');
+                calGrid.appendChild(blank);
+            }
+
+            for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+                const day = document.createElement('button');
+                day.type = 'button';
+                day.className = 'calendar-day';
+                day.textContent = dayNum;
+                const candidate = new Date(year, month, dayNum);
+                if (candidate < today) {
+                    day.classList.add('disabled');
+                    day.disabled = true;
+                } else {
+                    const formatted = candidate.toLocaleDateString(undefined, { weekday:'short', year:'numeric', month:'short', day:'numeric' });
+                    if (dateData.date === formatted) day.classList.add('selected');
+                    day.addEventListener('click', () => {
+                        document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+                        day.classList.add('selected');
+                        dateData.date = formatted;
+                        checkS4Completion();
+                    });
+                }
+                calGrid.appendChild(day);
+            }
+        }
+
+        prevMonthBtn.addEventListener('click', () => {
+            const now = new Date();
+            const candidate = new Date(viewingDate.getFullYear(), viewingDate.getMonth() - 1, 1);
+            if (candidate >= new Date(now.getFullYear(), now.getMonth(), 1)) { viewingDate = candidate; renderCalendar(); }
+        });
+        nextMonthBtn.addEventListener('click', () => { viewingDate = new Date(viewingDate.getFullYear(), viewingDate.getMonth() + 1, 1); renderCalendar(); });
+        renderCalendar();
+
+        const timeChips = document.querySelectorAll('.time-chip');
+        timeChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                timeChips.forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                dateData.time = chip.dataset.time;
+                checkS4Completion();
+            });
+        });
+
+        document.getElementById('custom-time').addEventListener('change', (e) => {
+            timeChips.forEach(c => c.classList.remove('selected'));
+            if (!e.target.value) return;
+            const [h,m] = e.target.value.split(':').map(Number);
+            const temp = new Date(); temp.setHours(h,m,0,0);
+            dateData.time = temp.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+            checkS4Completion();
+        });
+
+        function checkS4Completion() {
+            if(dateData.date && dateData.time) {
+                summaryText.textContent = `${dateData.date} at ${dateData.time}`;
+                miniSummary.classList.remove('hidden');
+                s5Btn.classList.remove('opacity-50', 'pointer-events-none');
+                s5Btn.classList.add('primary-btn-glow');
+            }
+        }
+
+        s5Btn.addEventListener('click', () => {
+            // Populate Ticket
+            document.getElementById('ticket-type').textContent = `${dateData.type} Date`;
+            document.getElementById('ticket-date').textContent = dateData.date;
+            document.getElementById('ticket-time').textContent = dateData.time;
+            transitionToScreen('screen-4', 'screen-5');
+        });
+
+        // --- Screen 5 Logic ---
+        const confirmBtn = document.getElementById('confirm-final-btn');
+        const statusText = document.getElementById('final-status');
+        
+        confirmBtn.addEventListener('click', async () => {
+            if (!dateData.type || !dateData.date || !dateData.time) return;
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = "DATE CONFIRMED ✓";
+            confirmBtn.classList.replace('bg-primary', 'bg-[#8d004e]');
+            confirmBtn.classList.remove('heartbeat-pulse');
+            statusText.textContent = "DATE CONFIRMED ✓ • OPENING WHATSAPP";
+            statusText.classList.add('text-[#ffb6c1]', 'font-bold');
+            fireConfetti(confirmBtn);
+
+            const summaryStr = `💗 OUR DATE 💗
+Date Type: ${dateData.type}
+Date: ${dateData.date}
+Time: ${dateData.time}
+Status: CONFIRMED 💕`;
+            try {
+                await navigator.clipboard.writeText(summaryStr);
+                showToast('Date copied 💗 Opening WhatsApp…');
+            } catch (_) {
+                showToast('Date confirmed 💗 Opening WhatsApp…');
+            }
+
+            const whatsappUrl = buildWhatsAppUrl(dateData.type, dateData.date, dateData.time);
+            setTimeout(() => {
+                window.location.href = whatsappUrl;
+            }, 700);
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        // Modal Logic
+        const cancelLink = document.getElementById('cancel-link');
+        const cancelModal = document.getElementById('cancel-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalContent = document.getElementById('cancel-modal-content');
+
+        cancelLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            cancelModal.classList.add('active');
+            setTimeout(() => modalContent.classList.remove('scale-95'), 10);
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modalContent.classList.add('scale-95');
+            cancelModal.classList.remove('active');
+        });
+
+        // Helper: Confetti
+        function fireConfetti(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            for(let i=0; i<40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 50 + Math.random() * 150;
+                confetti.style.setProperty('--tx', `${Math.cos(angle) * velocity}px`);
+                confetti.style.setProperty('--ty', `${Math.sin(angle) * velocity}px`);
+                confetti.style.left = `${centerX}px`;
+                confetti.style.top = `${centerY}px`;
+                const colors = ['#e10080', '#ffb6c1', '#b40065', '#ffffff'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `pop 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 800);
+            }
+        }
+    </script>
+</body></html>
